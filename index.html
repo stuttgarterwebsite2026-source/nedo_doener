@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#15110d" />
+    <title>Nedo Döner – Döner & Burger in Dreieich | seit 1984</title>
+    <meta
+      name="description"
+      content="Nedo Döner in Dreieich – saftiger Döner, knusprige Pide, herzhafte Burger. Frankfurter Str. 18, 63303 Dreieich. Täglich 11:00–22:30 Uhr geöffnet."
+    />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Nedo Döner – Döner & Burger in Dreieich" />
+    <meta
+      property="og:description"
+      content="Frischer Döner, Pide, Burger & mehr – täglich 11:00–22:30 Uhr in Dreieich."
+    />
+    <meta property="og:type" content="restaurant" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ============================ NAVBAR ============================ -->
+    <header class="navbar" id="navbar">
+      <div class="container navbar__inner">
+        <!-- Logo-Platzhalter (später durch echte Logodatei ersetzbar) -->
+        <a href="#hero" class="logo" aria-label="Nedo Döner – zur Startseite">
+          <!-- Hier später ersetzen durch:
+               <img src="Logo/nedo-logo.png" alt="Nedo Döner" class="logo__img" /> -->
+          <span class="logo__mark">nedo</span>
+          <span class="logo__sub">Döner &amp; Burger</span>
+        </a>
+
+        <!-- Desktop-Navigation -->
+        <nav class="nav-desktop" aria-label="Hauptnavigation">
+          <a href="#hero" class="nav-link" data-i18n="nav.home">Start</a>
+          <a href="#menu" class="nav-link" data-i18n="nav.menu">Menü</a>
+          <a href="#hours" class="nav-link" data-i18n="nav.hours">Öffnungszeiten</a>
+          <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a>
+        </nav>
+
+        <div class="navbar__actions">
+          <!-- Sprach-Toggle (Desktop) -->
+          <div
+            class="lang-toggle"
+            role="group"
+            aria-label="Sprache wählen / Choose language"
+          >
+            <button class="lang-toggle__btn" data-lang="de" type="button">DE</button>
+            <span class="lang-toggle__divider" aria-hidden="true">|</span>
+            <button class="lang-toggle__btn" data-lang="en" type="button">EN</button>
+          </div>
+
+          <!-- Hamburger -->
+          <button
+            class="hamburger"
+            id="hamburger"
+            type="button"
+            aria-label="Menü öffnen"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== MOBILE MENÜ (Overlay) ===================== -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu__header">
+        <span class="logo logo--small">
+          <span class="logo__mark">nedo</span>
+        </span>
+        <button
+          class="mobile-menu__close"
+          id="mobile-close"
+          type="button"
+          aria-label="Menü schließen"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="mobile-menu__nav" aria-label="Mobile Navigation">
+        <a href="#hero" class="mobile-menu__link" data-i18n="nav.home">Start</a>
+        <a href="#menu" class="mobile-menu__link" data-i18n="nav.menu">Menü</a>
+        <a href="#hours" class="mobile-menu__link" data-i18n="nav.hours"
+          >Öffnungszeiten</a
+        >
+        <a href="#contact" class="mobile-menu__link" data-i18n="nav.contact"
+          >Kontakt</a
+        >
+      </nav>
+
+      <div class="mobile-menu__footer">
+        <div class="lang-toggle lang-toggle--large" role="group">
+          <button class="lang-toggle__btn" data-lang="de" type="button">DE</button>
+          <span class="lang-toggle__divider" aria-hidden="true">|</span>
+          <button class="lang-toggle__btn" data-lang="en" type="button">EN</button>
+        </div>
+        <a class="btn btn--primary btn--block" href="tel:+4961035715557">
+          <span class="btn__icon" aria-hidden="true">📞</span>
+          +49 6103 5715557
+        </a>
+      </div>
+    </div>
+    <div class="overlay-backdrop" id="overlay-backdrop"></div>
+
+    <main>
+      <!-- ============================ HERO ============================ -->
+      <section class="hero" id="hero">
+        <div class="hero__bg" aria-hidden="true">
+          <img
+            class="hero__img"
+            src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1600&q=70"
+            alt=""
+            onerror="this.style.display='none'"
+          />
+          <div class="hero__overlay"></div>
+        </div>
+
+        <div class="container hero__content">
+          <span class="hero__badge" data-i18n="hero.badge"
+            >Döner &amp; Burger · seit 1984</span
+          >
+          <h1 class="hero__title" data-i18n="hero.title" data-i18n-html>
+            Frischer Döner.<br />Echter Geschmack.
+          </h1>
+          <p class="hero__subtitle" data-i18n="hero.subtitle">
+            Saftiger Drehspieß, knusprige Pide, herzhafte Burger – täglich frisch
+            zubereitet in Dreieich.
+          </p>
+
+          <!-- Live-Status -->
+          <div class="hero__status" id="hero-status" hidden>
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text"></span>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="tel:+4961035715557">
+              <span class="btn__icon" aria-hidden="true">📞</span>
+              <span data-i18n="hero.callBtn">Anrufen</span>
+            </a>
+            <a
+              class="btn btn--ghost"
+              href="https://www.google.com/maps/dir/?api=1&destination=Frankfurter+Str.+18,+63303+Dreieich"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="btn__icon" aria-hidden="true">📍</span>
+              <span data-i18n="hero.routeBtn">Route</span>
+            </a>
+            <a class="btn btn--text" href="#menu">
+              <span data-i18n="hero.menuBtn">Zur Speisekarte</span> →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ MENÜ ============================ -->
+      <section class="section section--menu" id="menu">
+        <div class="container">
+          <div class="section__head">
+            <span class="kicker" data-i18n="menu.kicker">Unsere Karte</span>
+            <h2 class="section__title" data-i18n="menu.title">Speisekarte</h2>
+            <p class="section__subtitle" data-i18n="menu.subtitle">
+              Alles frisch zubereitet. Tippe auf eine Kategorie, um direkt
+              hinzuspringen.
+            </p>
+          </div>
+
+          <!-- Sprung-Chips zu Kategorien -->
+          <nav class="menu-chips" id="menu-chips" aria-label="Menü-Kategorien"></nav>
+
+          <!-- Menü-Kategorien (per JS gerendert) -->
+          <div class="menu-list" id="menu-list"></div>
+        </div>
+      </section>
+
+      <!-- ====================== ÖFFNUNGSZEITEN ====================== -->
+      <section class="section section--hours" id="hours">
+        <div class="container">
+          <div class="section__head">
+            <span class="kicker" data-i18n="hours.kicker"
+              >Wann wir für dich da sind</span
+            >
+            <h2 class="section__title" data-i18n="hours.title">Öffnungszeiten</h2>
+            <p class="section__subtitle" data-i18n="hours.subtitle">
+              Montag bis Sonntag durchgehend für dich geöffnet.
+            </p>
+          </div>
+
+          <div class="hours-card">
+            <div class="hours-status" id="hours-status">
+              <span class="status-dot" id="hours-status-dot"></span>
+              <span id="hours-status-text"></span>
+              <span class="hours-status__sub" id="hours-status-sub"></span>
+            </div>
+
+            <table class="hours-table" id="hours-table">
+              <thead>
+                <tr>
+                  <th data-i18n="hours.dayLabel">Tag</th>
+                  <th data-i18n="hours.timeLabel">Uhrzeit</th>
+                </tr>
+              </thead>
+              <tbody id="hours-body">
+                <!-- per JS gefüllt -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== STANDORT / KONTAKT ====================== -->
+      <section class="section section--contact" id="contact">
+        <div class="container">
+          <div class="section__head">
+            <span class="kicker" data-i18n="contact.kicker">So findest du uns</span>
+            <h2 class="section__title" data-i18n="contact.title">
+              Standort &amp; Kontakt
+            </h2>
+            <p class="section__subtitle" data-i18n="contact.subtitle">
+              Mitten in Dreieich – komm vorbei oder ruf uns an. Wir freuen uns auf
+              dich!
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="contact-card">
+                <div class="contact-card__icon" aria-hidden="true">📍</div>
+                <div>
+                  <h3 class="contact-card__title" data-i18n="contact.addressTitle">
+                    Adresse
+                  </h3>
+                  <p class="contact-card__text">
+                    Nedo Döner<br />
+                    Frankfurter Str. 18<br />
+                    63303 Dreieich
+                  </p>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-card__icon" aria-hidden="true">📞</div>
+                <div>
+                  <h3 class="contact-card__title" data-i18n="contact.phoneTitle">
+                    Telefon
+                  </h3>
+                  <p class="contact-card__text">
+                    <a href="tel:+4961035715557">+49 6103 5715557</a>
+                  </p>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-card__icon" aria-hidden="true">🕒</div>
+                <div>
+                  <h3 class="contact-card__title" data-i18n="contact.hoursTitle">
+                    Öffnungszeiten
+                  </h3>
+                  <p class="contact-card__text">
+                    <span data-i18n="hours.allDays">Montag – Sonntag</span><br />
+                    11:00 – 22:30
+                  </p>
+                </div>
+              </div>
+
+              <div class="contact-actions">
+                <a class="btn btn--primary" href="tel:+4961035715557">
+                  <span class="btn__icon" aria-hidden="true">📞</span>
+                  <span data-i18n="contact.callBtn">Jetzt anrufen</span>
+                </a>
+                <a
+                  class="btn btn--whatsapp"
+                  href="https://wa.me/4961035715557"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span class="btn__icon" aria-hidden="true">💬</span>
+                  <span data-i18n="contact.whatsappBtn">WhatsApp</span>
+                </a>
+                <a
+                  class="btn btn--ghost"
+                  href="https://www.google.com/maps/dir/?api=1&destination=Frankfurter+Str.+18,+63303+Dreieich"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span class="btn__icon" aria-hidden="true">🧭</span>
+                  <span data-i18n="contact.routeBtn">Route planen</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Karte mit Consent (DSGVO: lädt erst nach Klick) -->
+            <div class="map-wrap">
+              <div class="map-consent" id="map-consent">
+                <div class="map-consent__inner">
+                  <span class="map-consent__icon" aria-hidden="true">🗺️</span>
+                  <h3 data-i18n="map.consentTitle">Google Maps anzeigen</h3>
+                  <p data-i18n="map.consentText">
+                    Zum Schutz deiner Daten wird die Karte erst nach deiner
+                    Zustimmung geladen. Dabei können Daten an Google übertragen
+                    werden.
+                  </p>
+                  <button class="btn btn--primary" id="map-load-btn" type="button">
+                    <span data-i18n="map.consentBtn">Karte laden</span>
+                  </button>
+                </div>
+              </div>
+              <div class="map-frame" id="map-frame"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================ FOOTER ============================ -->
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <span class="logo logo--footer">
+            <span class="logo__mark">nedo</span>
+            <span class="logo__sub">Döner &amp; Burger</span>
+          </span>
+          <p class="footer__tagline" data-i18n="footer.tagline">
+            Döner &amp; Burger seit 1984 – frisch, herzhaft, ehrlich.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4 data-i18n="footer.contact">Kontakt</h4>
+          <p>
+            Frankfurter Str. 18<br />
+            63303 Dreieich
+          </p>
+          <p><a href="tel:+4961035715557">+49 6103 5715557</a></p>
+        </div>
+
+        <div class="footer__col">
+          <h4 data-i18n="footer.hours">Öffnungszeiten</h4>
+          <p>
+            <span data-i18n="hours.allDays">Montag – Sonntag</span><br />
+            11:00 – 22:30
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4 data-i18n="footer.legal">Rechtliches</h4>
+          <p><a href="impressum.html" data-i18n="footer.imprint">Impressum</a></p>
+          <p><a href="datenschutz.html" data-i18n="footer.privacy">Datenschutz</a></p>
+        </div>
+      </div>
+
+      <div class="footer__bottom container">
+        <p>
+          © <span id="year"></span> Nedo Döner ·
+          <span data-i18n="footer.rights">Alle Rechte vorbehalten.</span>
+        </p>
+        <p class="footer__made" data-i18n="footer.madeWith">
+          Frisch serviert in Dreieich.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ====================== COOKIE-BANNER ====================== -->
+    <div class="cookie-banner" id="cookie-banner" aria-hidden="true">
+      <div class="cookie-banner__inner container">
+        <p class="cookie-banner__text" data-i18n="cookie.text">
+          Wir verwenden nur technisch notwendige Cookies sowie – mit deiner
+          Zustimmung – eine eingebettete Google-Karte. Details findest du in der
+          Datenschutzerklärung.
+        </p>
+        <div class="cookie-banner__actions">
+          <a class="cookie-link" href="datenschutz.html" data-i18n="cookie.privacy"
+            >Datenschutz</a
+          >
+          <button class="btn btn--ghost btn--sm" id="cookie-decline" type="button">
+            <span data-i18n="cookie.decline">Ablehnen</span>
+          </button>
+          <button class="btn btn--primary btn--sm" id="cookie-accept" type="button">
+            <span data-i18n="cookie.accept">Akzeptieren</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/translations.js"></script>
+    <script src="js/menu-data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
